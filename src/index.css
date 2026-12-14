@@ -24,6 +24,8 @@ button { cursor:pointer; }
 .brand-mark { width:28px;height:28px;border-radius:9px 9px 9px 3px;background:#5a2ce0;color:#fff;display:grid;place-items:center;font:800 16px Manrope;transform:rotate(-5deg); }
 .nav-section-label { color:#a09aaa; text-transform:uppercase; font-size:10px; letter-spacing:1.2px; font-weight:700; padding:14px 11px 7px; }
 .nav-link { display:flex; align-items:center; gap:11px; height:39px; text-decoration:none; color:#656071; padding:0 11px; border-radius:9px; font-weight:600; font-size:13px; margin:2px 0; transition:background .18s,color .18s,transform .18s; }
+.nav-link { position:relative; }
+.nav-badge { display:grid; place-items:center; min-width:17px; height:17px; margin-left:auto; padding:0 5px; border-radius:20px; background:#df4149; color:#fff; font-size:9px; line-height:1; font-weight:800; }
 .nav-link:hover { color:#5425d7; background:#f6f2ff; transform:translateX(2px); }
 .nav-link.active { color:#5425d7; background:#f0eaff; box-shadow:inset 3px 0 #6539e8; }
 .nav-link svg { width:17px;height:17px; }
@@ -112,6 +114,7 @@ h1,h2,h3,p { margin-top:0; } h1 { font:800 26px Manrope,sans-serif;letter-spacin
   .nav-link{flex:0 0 68px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;font-size:8px;line-height:1.1;text-align:center;white-space:normal}
   .nav-link svg{width:17px;height:17px;flex:0 0 auto}
   .nav-link>span{display:none}
+  .nav-link>span.nav-badge{display:grid;position:absolute;top:2px;right:7px;min-width:14px;height:14px;padding:0 3px;font-size:8px}
   .main-area{margin-left:0;width:100%;padding-bottom:86px}
   .content-wrap{padding-bottom:20px}
   .sticky-save{left:10px;right:10px;bottom:82px;z-index:25}

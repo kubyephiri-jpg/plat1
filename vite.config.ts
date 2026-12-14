@@ -7,5 +7,4 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') }, dedupe: ['react', 'react-dom'] },
   build: { outDir: 'dist', emptyOutDir: true },
-  server: { host: true, port: 5173 },
 });

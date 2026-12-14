@@ -1,0 +1,33 @@
+// Add inside "match /databases/{database}/documents { ... }" in Firebase Console > Firestore > Rules.
+// Keep your existing rules; only add what is missing.
+
+function isAdmin() { return request.auth != null && request.auth.token.admin == true; }
+
+// Content the Platform edits; every app reads it live.
+match /appContent/{docId} {
+  allow read: if true;
+  allow write: if isAdmin();
+}
+
+// Flags raised by the backend (the backend uses the Admin SDK and ignores rules).
+match /platformFlags/{id} {
+  allow read, write: if isAdmin();
+}
+
+// Messages / broadcasts: the person reads their own and may only change read/reply.
+match /notifications/{id} {
+  allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+  allow update: if request.auth != null && resource.data.uid == request.auth.uid
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'reply']);
+  allow create, delete: if false;
+}
+
+// Support chat (apps do not have it yet; ready for when they do)
+match /supportThreads/{threadId} {
+  allow read, write: if isAdmin();
+  allow read, create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+  match /messages/{messageId} {
+    allow read, write: if isAdmin();
+    allow read, create: if request.auth != null && get(/databases/$(database)/documents/supportThreads/$(threadId)).data.uid == request.auth.uid;
+  }
+}
